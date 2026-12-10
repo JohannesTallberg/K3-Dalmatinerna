@@ -11,5 +11,12 @@ namespace Resurskollen
         public string ShortDiscription { get; }
         public string LongDiscription { get; }
 
+        public Equipment(int equipentId, string equipmentName, string shortDiscription, string longDiscription)
+        {
+            EquipentId = equipentId;
+            EquipmentName = equipmentName;
+            ShortDiscription = shortDiscription;
+            LongDiscription = longDiscription;
+        }
     }
 }
