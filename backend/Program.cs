@@ -4,6 +4,28 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        List<Equipment> equipment = new List<Equipment>
+        {
+            new Equipment(1, "Slalomskidor"),
+            new Equipment(2, "Slalompjäxor"),
+            new Equipment(3, "Slalomstavar"),
+            new Equipment(4, "Slalomhjälm"),
+            new Equipment(5, "Snowboard"),
+            new Equipment(6, "Snowboardboots"),
+            new Equipment(7, "Långfärdsskridskor"),
+            new Equipment(8, "Snöskor"),
+            new Equipment(9, "Längdskidor"),
+            new Equipment(10, "Längdskidstavar")
+        };
+
+        foreach (Equipment item  in equipment)
+        {
+            Console.WriteLine("---------------------------");
+            Console.WriteLine($"Titel: {item.EquipmentName}\n" +
+                              $"Storlek: {item.Size}" +
+                              $"Kort beskrivning: {item.ShortDiscription}\n" +
+                              $"Lång beskrivning: {item.LongDiscription}\n" +
+                              $"Tillgänglig: {item.IsAvalible}");
+        }
     }
 }
