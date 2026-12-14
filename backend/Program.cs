@@ -22,7 +22,7 @@ class Program
         {
             Console.WriteLine("---------------------------");
             Console.WriteLine($"Titel: {item.EquipmentName}\n" +
-                              $"Storlek: {item.Size}" +
+                              $"Storlek: {item.Size}\n" +
                               $"Kort beskrivning: {item.ShortDiscription}\n" +
                               $"Lång beskrivning: {item.LongDiscription}\n" +
                               $"Tillgänglig: {item.IsAvalible}");
