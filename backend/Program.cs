@@ -6,16 +6,16 @@ class Program
     {
         List<Equipment> equipment = new List<Equipment>
         {
-            new Equipment(1, "Slalomskidor"),
-            new Equipment(2, "Slalompjäxor"),
-            new Equipment(3, "Slalomstavar"),
-            new Equipment(4, "Slalomhjälm"),
-            new Equipment(5, "Snowboard"),
-            new Equipment(6, "Snowboardboots"),
-            new Equipment(7, "Långfärdsskridskor"),
-            new Equipment(8, "Snöskor"),
-            new Equipment(9, "Längdskidor"),
-            new Equipment(10, "Längdskidstavar")
+            new Equipment(1, "Slalomskidor", category: "Skidor"),
+            new Equipment(2, "Slalompjäxor", category: "skidor"),
+            new Equipment(3, "Slalomstavar", category: "Skidor"),
+            new Equipment(4, "Slalomhjälm", category: "Skidor"),
+            new Equipment(5, "Snowboard", category: "Snowboard"),
+            new Equipment(6, "Snowboardboots", category: "Snowboard"),
+            new Equipment(7, "Långfärdsskridskor", category: "Skridskor"),
+            new Equipment(8, "Snöskor", category: "Vinterutrustning"),
+            new Equipment(9, "Längdskidor", category: "Skidor"),
+            new Equipment(10, "Längdskidstavar", category: "Skidor")
         };
 
         
@@ -30,6 +30,47 @@ class Program
                               $"Lång beskrivning: {item.LongDescription}\n" +
                               $"Tillgänglig: {item.IsAvalible}");
         }
+
+        // LINQ - search equipment by category
+        Console.WriteLine("\n--- Sök utrustning efter kategori ---");
+
+        string searchCategory = "Skidor";
+
+        var searchResults = equipment
+        .Where(item => item.Category == searchCategory)
+        .OrderBy(item => item.EquipmentName)
+        .Select(item => $"{item.EquipmentName} - {item.Category}")
+        .ToList();
+
+        if (searchResults.Count > 0)
+        {
+            foreach (string item in searchResults)
+            {
+                Console.WriteLine(item);
+            }
+        }
+        else
+        {
+            Console.WriteLine("Ingen utrustning hittades");
+        }
+
+        // LINQ - Group equipment by category
+        Console.WriteLine("\n--- Antal utrustningsföremål per kategori ---");
+
+		var categorySummary = equipment
+		   .GroupBy(item => item.Category)
+		   .Select(group => new
+		   {
+			   Category = group.Key,
+			   Count = group.Count()
+		   });
+
+		foreach (var category in categorySummary)
+		{
+			Console.WriteLine(
+				$"{category.Category}: {category.Count} föremål");
+		}
+
 
         // Dictonary - Search equipment via Id
         Dictionary<int, Equipment> equipmentById = new Dictionary<int, Equipment>();
