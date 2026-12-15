@@ -18,14 +18,56 @@ class Program
             new Equipment(10, "Längdskidstavar")
         };
 
+        
         foreach (Equipment item  in equipment)
         {
+            
             Console.WriteLine("---------------------------");
             Console.WriteLine($"Titel: {item.EquipmentName}\n" +
+                              $"Kategori: {item.Category}\n" +
                               $"Storlek: {item.Size}\n" +
                               $"Kort beskrivning: {item.ShortDescription}\n" +
                               $"Lång beskrivning: {item.LongDescription}\n" +
                               $"Tillgänglig: {item.IsAvalible}");
         }
+
+        // Dictonary - Search equipment via Id
+        Dictionary<int, Equipment> equipmentById = new Dictionary<int, Equipment>();
+
+        foreach (Equipment item in equipment)
+        {
+            equipmentById.Add(item.EquipmentId, item);
+        }
+
+        Console.WriteLine("\n--- Sök utrustning ---");
+
+        int searchId = 5;
+
+        if (equipmentById.TryGetValue(searchId, out Equipment? foundEquipment))
+        {
+            Console.WriteLine($"Hittade: {foundEquipment.EquipmentName}");
+        }
+        else
+        {
+            Console.WriteLine("Utrustningen kunde inte hittas");
+        }
+
+        // HashSet: Collect categories
+        HashSet<string> categories = new HashSet<string>();
+
+        foreach (Equipment item in equipment)
+        {
+            categories.Add(item.Category);
+        }
+
+        Console.WriteLine("\n--- Kategorier ---");
+
+        foreach (string category in categories)
+        {
+            Console.WriteLine(category);
+        }
+
+        Console.WriteLine($"Antal kategorier: {categories.Count}");
+      
     }
 }
