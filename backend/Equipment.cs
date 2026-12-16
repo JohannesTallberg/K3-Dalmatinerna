@@ -6,21 +6,23 @@ namespace Resurskollen
 {
     public class Equipment
     {
-        public int EquipentId { get; }
+        public int EquipmentId { get; }
         public string EquipmentName { get; }
         public string ShortDescription { get; }
         public string LongDescription { get; }
         public bool IsAvalible { get; } 
         public string Size { get; }
+        public string Category {get; }
 
-        public Equipment(int equipentId, string equipmentName, string shortDescription = "Kommer snart.", string longDescription = "Beskrivning kommer snart.", bool isAvalible = true, string size = "Storlek saknas.")
+        public Equipment(int equipmentId, string equipmentName, string category = "Okategoriserad", string shortDescription = "Kommer snart.", string longDescription = "Beskrivning kommer snart.", bool isAvalible = true, string size = "Storlek saknas.")
         {
-            EquipentId = equipentId;
+            EquipmentId = equipmentId;
             EquipmentName = equipmentName;
             ShortDescription = shortDescription;
             LongDescription = longDescription;
             IsAvalible = isAvalible;
             Size = size;
+            Category = category;
         }
     }
 }
