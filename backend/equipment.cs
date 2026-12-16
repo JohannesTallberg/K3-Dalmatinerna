@@ -22,7 +22,6 @@ namespace Resurskollen
         string longDescription = "Beskrivning kommer snart.", 
         bool isAvalible = true, 
         string size = "Storlek saknas.")
-       
         {
             EquipmentId = equipmentId;
             EquipmentName = equipmentName;

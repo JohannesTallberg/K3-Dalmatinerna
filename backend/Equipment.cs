@@ -14,7 +14,14 @@ namespace Resurskollen
         public string Size { get; }
         public string Category {get; }
 
-        public Equipment(int equipmentId, string equipmentName, string category = "Okategoriserad", string shortDescription = "Kommer snart.", string longDescription = "Beskrivning kommer snart.", bool isAvalible = true, string size = "Storlek saknas.")
+        public Equipment(
+        int equipmentId,
+        string equipmentName, 
+        string category = "Okategoriserad", 
+        string shortDescription = "Kommer snart.", 
+        string longDescription = "Beskrivning kommer snart.", 
+        bool isAvalible = true, 
+        string size = "Storlek saknas.")
         {
             EquipmentId = equipmentId;
             EquipmentName = equipmentName;
