@@ -7,7 +7,7 @@ class Program
         List<Equipment> equipment = new List<Equipment>
         {
             new Equipment(1, "Slalomskidor", category: "Skidor"),
-            new Equipment(2, "Slalompjäxor", category: "skidor"),
+            new Equipment(2, "Slalompjäxor", category: "Skidor"),
             new Equipment(3, "Slalomstavar", category: "Skidor"),
             new Equipment(4, "Slalomhjälm", category: "Skidor"),
             new Equipment(5, "Snowboard", category: "Snowboard"),
@@ -19,17 +19,17 @@ class Program
         };
 
         
-        foreach (Equipment item  in equipment)
-        {
+        //foreach (Equipment item  in equipment)
+        //{
             
-            Console.WriteLine("---------------------------");
-            Console.WriteLine($"Titel: {item.EquipmentName}\n" +
-                              $"Kategori: {item.Category}\n" +
-                              $"Storlek: {item.Size}\n" +
-                              $"Kort beskrivning: {item.ShortDescription}\n" +
-                              $"Lång beskrivning: {item.LongDescription}\n" +
-                              $"Tillgänglig: {item.IsAvalible}");
-        }
+        //    Console.WriteLine("---------------------------");
+        //    Console.WriteLine($"Titel: {item.EquipmentName}\n" +
+        //                      $"Kategori: {item.Category}\n" +
+        //                      $"Storlek: {item.Size}\n" +
+        //                      $"Kort beskrivning: {item.ShortDescription}\n" +
+        //                      $"Lång beskrivning: {item.LongDescription}\n" +
+        //                      $"Tillgänglig: {item.IsAvalible}");
+        //}
 
         // LINQ - search equipment by category
         Console.WriteLine("\n--- Sök utrustning efter kategori ---");
@@ -39,7 +39,10 @@ class Program
         var searchResults = equipment
         .Where(item => item.Category == searchCategory)
         .OrderBy(item => item.EquipmentName)
-        .Select(item => $"{item.EquipmentName} - {item.Category}")
+        .Select(item => $"---------------------------\n" +
+                        $"Titel: {item.EquipmentName}\n" +
+                        $"Kategori: {item.Category}\n" +
+                        $"Kort beskrivning: {item.ShortDescription}\n")
         .ToList();
 
         if (searchResults.Count > 0)
